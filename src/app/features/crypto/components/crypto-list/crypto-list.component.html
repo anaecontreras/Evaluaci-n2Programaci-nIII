@@ -1,0 +1,58 @@
+<div class="container">
+    <header class="app-header">
+        <h1>Plataforma de Monitoreo de Criptoactivos</h1>
+        <h2>Segunda Evaluación - Programación 3 - Módulo 1</h2>
+        <h3>Alumna: Ana Contreras / Ci 17.205.680</h3>
+        <hr>
+        <p class="subtitle">Actualización en tiempo real • 200ms</p>
+    </header>
+
+    <div class="controls">
+        <div class="alert-control">
+            <label class="switch">
+                <input type="checkbox" (change)="toggleAlert($event)" [checked]="alertConfig().enabled" />
+                <span class="slider"></span>
+            </label>
+            <span class="label">Alertas Activas</span>
+            <span class="label-coment">⬅ Active para que visualice las criptos que superan el umbral</span>
+        </div>
+
+        <div class="threshold-control">
+            <label for="threshold">Umbral de Precio (USD):</label>
+            <div class="input-group">
+                <input type="number" id="threshold" [(ngModel)]="thresholdValue" (change)="updateThreshold()" min="0"
+                    step="1000" />
+                <button (click)="updateThreshold()">Actualizar</button>
+            </div>
+            <small>Actual: ${{ alertConfig().threshold.toLocaleString() }}</small>
+        </div>
+    </div>
+
+    @if (stats(); as s) {
+    <div class="stats-panel">
+        <div class="stat-item">
+            <span class="label">Promedio Móvil:</span>
+            <span class="value">$ {{ s.movingAverage.toFixed(2) }}</span>
+        </div>
+        <div class="stat-item">
+            <span class="label">Volatilidad:</span>
+            <span class="value volatility-{{ getVolatilityClass(s.volatility) }}">
+                {{ s.volatility.toFixed(2) }}
+            </span>
+        </div>
+    </div>
+    }
+
+    <div class="crypto-grid">
+        @for (crypto of cryptos(); track crypto.id) {
+        <app-crypto-card [crypto]="crypto" [alertThreshold]="alertConfig().threshold"
+            [alertEnabled]="alertConfig().enabled" />
+        }
+    </div>
+
+    @if (alertConfig().enabled) {
+    <div class="filter-info">
+        🔍 Mostrando {{ cryptos().length }} de 5 activos (filtro: > ${{ alertConfig().threshold.toLocaleString() }})
+    </div>
+    }
+</div>

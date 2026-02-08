@@ -1,0 +1,22 @@
+<div class="crypto-card" [class.alert-active]="isAboveThreshold" [appHighlightChange]="crypto.changePercent"
+    [appHighlightDuration]="800">
+    <div class="header">
+        <span class="symbol">{{crypto.symbol}}</span>
+        <span class="name">{{crypto.name}}</span>
+    </div>
+
+    <div class="price-section">
+        <div class="current-price">{{displayPrice}}</div>
+        <div class="change-percent {{priceChangeClass}}">
+            {{crypto.changePercent > 0 ? '+' : ''}}{{crypto.changePercent}}%
+        </div>
+    </div>
+
+    <div class="previous-price">
+        Anterior: ${{crypto.previousPrice.toFixed(2)}}
+    </div>
+
+    <div class="timestamp">
+        Actualizado: {{crypto.timestamp | date:'HH:mm:ss'}}
+    </div>
+</div>
